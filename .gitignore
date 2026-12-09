@@ -1,0 +1,19 @@
+# Local environments, model weights and generated or private material
+.venv*/
+venv/
+.cache/
+models/
+outputs/
+acceptance/
+history/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.safetensors
+*.ckpt
+*.pkl
+*.pt
+*.pth
+*.part

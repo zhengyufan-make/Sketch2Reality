@@ -1,0 +1,98 @@
+[
+  {
+    "path": "sd-turbo/scheduler/scheduler_config.json",
+    "bytes": 553,
+    "sha256": "5599066c725fc2747a201fa3165ad7c8c3de3be629ce325451752e8f94c0d1ae",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/scheduler/scheduler_config.json"
+  },
+  {
+    "path": "sd-turbo/text_encoder/config.json",
+    "bytes": 618,
+    "sha256": "9f6935d3d41bf8ce49b1d7ed912b29e770649d1aa3f3972215284f9397cd97d2",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/text_encoder/config.json"
+  },
+  {
+    "path": "sd-turbo/text_encoder/model.safetensors",
+    "bytes": 1361596304,
+    "sha256": "67e013543d4fac905c882e2993d86a2d454ee69dc9e8f37c0c23d33a48959d15",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/text_encoder/model.safetensors"
+  },
+  {
+    "path": "sd-turbo/tokenizer/merges.txt",
+    "bytes": 524619,
+    "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/merges.txt"
+  },
+  {
+    "path": "sd-turbo/tokenizer/special_tokens_map.json",
+    "bytes": 574,
+    "sha256": "c2d0fb8b86ad86b1f46134d4a5f93fd1e688c932a78efc8d149087c33a53ad06",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/special_tokens_map.json"
+  },
+  {
+    "path": "sd-turbo/tokenizer/tokenizer_config.json",
+    "bytes": 855,
+    "sha256": "516314ccab66918d7cb647480ac27abd3520d14e1e5825aac99f50c851c16071",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/tokenizer_config.json"
+  },
+  {
+    "path": "sd-turbo/tokenizer/vocab.json",
+    "bytes": 1059962,
+    "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/vocab.json"
+  },
+  {
+    "path": "sd-turbo/unet/config.json",
+    "bytes": 1867,
+    "sha256": "ca09d494527ebe13343006e22b4468d45bf12aa34e76cf03639b6dbba1fb5c6d",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/unet/config.json"
+  },
+  {
+    "path": "sd-turbo/unet/diffusion_pytorch_model.safetensors",
+    "bytes": 3463726504,
+    "sha256": "438da6db739c8651ec4152341b8133d6896db452ea27afdb6b9b0344f0c40532",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/unet/diffusion_pytorch_model.safetensors"
+  },
+  {
+    "path": "sd-turbo/vae/config.json",
+    "bytes": 655,
+    "sha256": "699a58ef7ecf3bffa201a507a3eaa3eed7efabab457ac547bf82df798b52a9be",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/vae/config.json"
+  },
+  {
+    "path": "sd-turbo/vae/diffusion_pytorch_model.safetensors",
+    "bytes": 334643268,
+    "sha256": "2aa1f43011b553a4cba7f37456465cdbd48aab7b54b9348b890e8058ea7683ec",
+    "url": "https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/vae/diffusion_pytorch_model.safetensors"
+  },
+  {
+    "path": "sketch_to_image_stochastic_lora.pkl",
+    "bytes": 524833285,
+    "sha256": "51ade19292f8909331b94e70afaa3a287ee3178ecb084b4c9fb74d8b0b090ef6",
+    "url": "https://www.cs.cmu.edu/~img2img-turbo/models/sketch_to_image_stochastic_lora.pkl"
+  },
+  {
+    "path": "tinyclip/config.json",
+    "bytes": 4602,
+    "sha256": "c586d856dbd5589b67525db9e791ee0917402405672c7773aead373efb7d7bca",
+    "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/config.json"
+  },
+  {
+    "path": "tinyclip/model.safetensors",
+    "bytes": 93812468,
+    "sha256": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+    "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/model.safetensors"
+  },
+  {
+    "path": "tinyclip/preprocessor_config.json",
+    "bytes": 316,
+    "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+    "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/preprocessor_config.json"
+  },
+  {
+    "path": "tinyclip/tokenizer.json",
+    "bytes": 2224041,
+    "sha256": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+    "url": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/resolve/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c/tokenizer.json"
+  }
+]
