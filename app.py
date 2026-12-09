@@ -137,15 +137,30 @@ def make_ui():
             raise gr.Error(str(ex)) from ex
         return colored, f"已另存至 `{dest.relative_to(ROOT).as_posix()}/colored.png`；原图与推荐分未改变。"
 
-    with gr.Blocks(title="妙笔成真 · Sketch2Reality") as ui:
-        gr.Markdown("# 妙笔成真 · Sketch2Reality\n先为一张草图生成四个版本，再选定构图，最后决定色调。")
+    css = """
+    .gradio-container {max-width: 1320px !important; margin: auto; background: #f5f7fc !important; color: #202d42; font-family: 'Microsoft YaHei', sans-serif;}
+    .gradio-container .main {background: transparent !important;}
+    .hero {padding: 22px 0 18px; border-bottom: 1px solid #dfe6f1;}
+    .gradio-container .hero h1 {font-size: 29px; line-height: 1.25; margin: 0; color: #1d2d47 !important;}
+    .gradio-container .hero h1 span {font-size: .52em; font-weight: 400; color: #8190a5 !important; margin-left: 8px;}
+    .section-title {margin: 20px 0 4px;}
+    .section-title h2 {font-size: 20px; line-height: 1.4; margin: 0; color: #1d2d47;}
+    .panel {background: white; border: 1px solid #e2e8f2; border-radius: 17px; padding: 18px !important; box-shadow: 0 5px 18px #354c7010;}
+    button.primary {background: #315f9f !important; border-color: #315f9f !important; color: white !important; font-weight: 700 !important;}
+    .gradio-container button {border-radius: 10px !important;}
+    .gradio-container footer {opacity: .65;}
+    @media (max-width: 700px) {.hero {padding: 18px 0;} .hero h1 {font-size: 25px;} .panel {padding: 12px !important;}}
+    """
+    with gr.Blocks(title="妙笔成真 · Sketch2Reality", css=css) as ui:
+        gr.HTML('<div class="hero"><h1>妙笔成真 <span>Sketch2Reality</span></h1></div>')
         state = gr.State(None)
+        gr.HTML('<div class="section-title"><h2>草图生成</h2></div>')
         with gr.Row():
-            with gr.Column():
+            with gr.Column(elem_classes="panel"):
                 mode = gr.Radio(["示例 / 上传", "在线手绘"], value="示例 / 上传", label="草图来源")
                 upload = gr.Image(value=str(EXAMPLES/"cottage.png"), source="upload", type="pil", image_mode="RGBA",
                                   interactive=True, height=300, label="草图 · 默认小屋可直接试跑")
-                with gr.Accordion("纸质照片自动摆正 · 实验5", open=True) as paper_panel:
+                with gr.Accordion("纸张摆正", open=False) as paper_panel:
                     gr.Markdown("上传后尝试识别纸张四角。请检查绿框，准确后点击「使用摆正结果」；识别失败或不准时可在左图按顺序点击四角。")
                     with gr.Row():
                         marked = gr.Image(type="pil", interactive=False, label="纸边预览 · 点击左上→右上→右下→左下", height=220)
@@ -157,7 +172,7 @@ def make_ui():
                         reset_button = gr.Button("重新选四角", size="sm")
                         apply_button = gr.Button("使用摆正结果", size="sm")
                     rect_status = gr.Markdown("上传纸质照片后会自动检测；电子线稿可以直接生成。")
-                with gr.Accordion("纸质照片线稿提取", open=True) as ink_panel:
+                with gr.Accordion("线稿提取", open=False) as ink_panel:
                     gr.Markdown("可在摆正并应用后提取线稿；先检查预览，再决定是否用于生成。更高灵敏度会保留更多淡线，也可能引入噪声。")
                     ink_strength = gr.Slider(0,1,value=.55,step=.05,label="线稿灵敏度")
                     with gr.Row():
@@ -173,18 +188,18 @@ def make_ui():
                 with gr.Row(visible=False) as drawing_tools:
                     pencil = gr.Button("画笔", size="sm")
                     eraser = gr.Button("橡皮擦", size="sm")
-                gr.Markdown("手绘板右上角可撤销、清空；橡皮擦以白色覆盖笔画。")
-            with gr.Column():
+            with gr.Column(elem_classes="panel"):
                 text = gr.Textbox(value=DEFAULT_TEXT, label="画的是什么？（推荐英文）", lines=2)
                 style = gr.Dropdown(list(STYLES), value="写实摄影", label="风格")
-                seed = gr.Number(value=42, precision=0, label="起始种子 · 连续取四个")
-                gamma = gr.Slider(0,1,value=.45,step=.05,label="结构引导强度")
+                with gr.Accordion("高级设置 · 随机种子与结构强度", open=False):
+                    seed = gr.Number(value=42, precision=0, label="起始种子 · 连续取四个")
+                    gamma = gr.Slider(0,1,value=.45,step=.05,label="结构引导强度")
                 run_button = gr.Button("生成四张并推荐", variant="primary")
-        gr.Markdown("## 候选与推荐\n综合分只比较本组的轮廓和语义，不是美感百分比。")
+        gr.HTML('<div class="section-title"><h2>生成结果</h2></div>')
         with gr.Row():
             gallery = gr.Gallery(label="按生成顺序保留全部原图", columns=2, rows=2, height=400, object_fit="contain")
-            score_md = gr.Markdown("运行后会显示每张图的分项得分。")
-        slot = gr.Radio(["1","2","3","4"], value="1", label="选用哪张？默认自动推荐，也可手动改选")
+            score_md = gr.Markdown("得分仅供组内比较。")
+        slot = gr.Radio(["1","2","3","4"], value="1", label="选择图片")
         with gr.Accordion("结构评分过程（课程算法）", open=False):
             gr.Markdown("先选择候选编号，再点击分析。绿线是草图笔画与生成图边缘接近的地方，红线表示距离较远。")
             inspect_button = gr.Button("分析选中候选的结构")
@@ -192,9 +207,9 @@ def make_ui():
                 edge_image = gr.Image(label="生成图细尺度边缘", interactive=False, height=240)
                 match_image = gr.Image(label="草图笔画匹配可视化", interactive=False, height=240)
             metrics_text = gr.Markdown()
-        gr.Markdown("## 可选：参考图配色\n色调和亮度分开调整。每次从所选原图开始，不叠加，也不用重新生成。")
+        gr.HTML('<div class="section-title"><h2>色彩调整</h2></div>')
         palette_choice = gr.Dropdown(list(PALETTES)+[CUSTOM], value="月夜冷蓝", label="选择预设色卡或自定义参考图")
-        palette_status = gr.Markdown("已选择月夜冷蓝；也可以直接上传参考图替换。")
+        palette_status = gr.Markdown()
         with gr.Row():
             original = gr.Image(label="选中原图", type="pil", interactive=False, height=220)
             ref = gr.Image(value=color_card("月夜冷蓝"), type="pil", label="参考照片或色卡", interactive=True, height=220)
@@ -203,7 +218,7 @@ def make_ui():
         brightness = gr.Slider(-1,1,value=.35,step=.05,label="画面亮度 · 0 保留原亮度，正值提亮")
         color_button = gr.Button("应用配色")
         status = gr.Markdown()
-        with gr.Accordion("颜色处理分析（课程算法）", open=False):
+        with gr.Accordion("颜色处理分析 · 亮度直方图（课程算法）", open=False):
             hist_button = gr.Button("查看亮度直方图")
             hist_image = gr.Image(label="原图与配色后亮度分布", interactive=False, height=240)
             hist_info = gr.Markdown()
